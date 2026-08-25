@@ -1,0 +1,12 @@
+target/
+.mvn/
+.idea/
+.vscode/
+.git/
+.github/
+.env
+.env.*
+logs/
+uploads/
+*.log
+*.md
