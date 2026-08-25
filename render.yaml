@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: mpfitness-api-thomasramos02
+    name: mpfitnessback-1
     runtime: docker
     plan: free
     region: oregon
@@ -60,7 +60,7 @@ services:
       - key: NODE_VERSION
         value: 22.14.0
       - key: NEXT_PUBLIC_API_URL
-        value: https://mpfitness-api-thomasramos02.onrender.com
+        value: https://mpfitnessback-1.onrender.com
       - key: NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
         sync: false
       - key: KEEP_ALIVE_API_KEY

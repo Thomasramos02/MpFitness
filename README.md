@@ -11,7 +11,7 @@
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111111)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%2B-4169E1?logo=postgresql&logoColor=white)
 
-[Aplicação](https://mpfitness-web-thomasramos02.onrender.com) · [API](https://mpfitness-api-thomasramos02.onrender.com/actuator/health) · [Arquitetura](docs/ARCHITECTURE.md) · [Segurança](SECURITY.md)
+[Aplicação](https://mpfitness-web-thomasramos02.onrender.com) · [API](https://mpfitnessback-1.onrender.com/actuator/health) · [Arquitetura](docs/ARCHITECTURE.md) · [Segurança](SECURITY.md)
 
 </div>
 
