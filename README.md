@@ -1,8 +1,10 @@
+**[English](README.md) · [Português](README.pt-BR.md)**
+
 <div align="center">
 
 # MP Fitness
 
-**E-commerce de produtos fitness com loja, checkout, pós-compra e gestão administrativa.**
+**Full-stack fitness e-commerce platform with storefront, checkout, post-purchase tracking, and admin management.**
 
 [![CI](https://github.com/Thomasramos02/MpFitness/actions/workflows/ci.yml/badge.svg)](https://github.com/Thomasramos02/MpFitness/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-23-ED8B00?logo=openjdk&logoColor=white)
@@ -11,32 +13,32 @@
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111111)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%2B-4169E1?logo=postgresql&logoColor=white)
 
-[Aplicação](https://mpfitness-web-thomasramos02.onrender.com) · [API](https://mpfitnessback-1.onrender.com/actuator/health) · [Arquitetura](docs/ARCHITECTURE.md) · [Segurança](SECURITY.md)
+[Live App](https://mpfitness-web-thomasramos02.onrender.com) · [API Health](https://mpfitnessback-1.onrender.com/actuator/health) · [Architecture](docs/ARCHITECTURE.md) · [Security](SECURITY.md)
 
 </div>
 
-## Sobre o projeto
+## About
 
-O MP Fitness reúne a jornada de compra de uma loja fitness e a operação administrativa em uma única solução. O cliente pode explorar o catálogo, comparar e favoritar produtos, manter um carrinho, calcular frete, concluir pedidos e acompanhar o pós-compra. A equipe administra produtos, clientes, estoque, pedidos e indicadores de conversão.
+MP Fitness brings together the full customer shopping journey and back-office operations in a single monorepo. Customers can browse the catalog, compare and favorite products, manage carts, calculate shipping, complete checkout, and track orders. Admins manage products, customers, inventory, orders, and conversion metrics.
 
-Este repositório é o monorepo oficial: frontend e backend continuam isolados no build, mas compartilham versionamento, revisão, CI e infraestrutura.
+Frontend and backend stay isolated at build time while sharing versioning, code review, CI, and deployment configuration.
 
-## Funcionalidades
+## Features
 
-| Área | Recursos |
+| Area | Capabilities |
 | --- | --- |
-| Loja | catálogo, busca e filtros, detalhes de produto, ofertas, combos e guia de compra |
-| Cliente | cadastro, login JWT, Google OAuth2, conta, wishlist, carrinho e recuperação de senha |
-| Compra | frete, checkout, pedidos, integração com Mercado Pago e confirmação por e-mail |
-| Pós-compra | histórico, detalhes, rastreamento, observações, cancelamento e recompra |
-| Administração | produtos, estoque, clientes, pedidos, receita, recorrência, ruptura e abandono de checkout |
-| Plataforma | PostgreSQL, Cloudinary, SMTP, health checks, testes automatizados e deploy no Render |
+| Storefront | catalog, search & filters, product details, offers, bundles, and buying guide |
+| Customer | registration, JWT login, Google OAuth2, account, wishlist, cart, and password reset |
+| Checkout | shipping calculation, orders, Mercado Pago integration, and email confirmation |
+| Post-purchase | order history, details, tracking, notes, cancellation, and reorder |
+| Admin | products, inventory, customers, orders, revenue, repeat rate, stockouts, and cart abandonment |
+| Platform | PostgreSQL, Cloudinary, SMTP, health checks, automated tests, and Render deployment |
 
-## Arquitetura
+## Architecture
 
 ```mermaid
 flowchart LR
-    U[Cliente ou administrador] --> W[Next.js 16]
+    U[Customer or Admin] --> W[Next.js 16]
     W -->|REST / JWT| A[Spring Boot 3.5]
     A --> P[(PostgreSQL)]
     A --> C[Cloudinary]
@@ -47,31 +49,31 @@ flowchart LR
 
 ```text
 mpfitness/
-├── frontend/             # Next.js, React, TypeScript e Tailwind CSS
-├── backend/              # Spring Boot, Spring Security, JPA e integrações
-├── docs/                 # decisões e visão arquitetural
-├── .github/workflows/    # integração contínua
-├── compose.yaml          # ambiente local completo
-└── render.yaml           # infraestrutura como código no Render
+├── frontend/             # Next.js, React, TypeScript & Tailwind CSS
+├── backend/              # Spring Boot, Spring Security, JPA & integrations
+├── docs/                 # architecture decisions and overview
+├── .github/workflows/    # continuous integration
+├── compose.yaml          # full local stack
+└── render.yaml           # Render Infrastructure as Code
 ```
 
-Detalhes de responsabilidades, fluxos e invariantes estão em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for module responsibilities, flows, and invariants.
 
-## Tecnologias
+## Tech Stack
 
-| Camada | Tecnologias principais |
+| Layer | Technologies |
 | --- | --- |
 | Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4, Radix UI, Chart.js, Jest |
 | Backend | Java 23, Spring Boot 3.5, Spring Security, Spring Data JPA, JWT, Maven |
-| Dados | PostgreSQL; H2 somente nos testes |
-| Integrações | Mercado Pago, Cloudinary, Google OAuth2 e SMTP |
-| Infraestrutura | Docker, Docker Compose, Render Blueprint e GitHub Actions |
+| Database | PostgreSQL (H2 in automated tests only) |
+| Integrations | Mercado Pago, Cloudinary, Google OAuth2, SMTP |
+| Infrastructure | Docker, Docker Compose, Render Blueprint, GitHub Actions |
 
-## Executar localmente
+## Running Locally
 
-### Opção 1 — Docker Compose
+### Option 1 — Docker Compose
 
-Pré-requisitos: Docker Desktop com Compose v2.
+Prerequisites: Docker Desktop with Compose v2.
 
 ```bash
 git clone https://github.com/Thomasramos02/MpFitness.git
@@ -79,15 +81,15 @@ cd MpFitness
 docker compose up --build
 ```
 
-- Loja: `http://localhost:3000`
+- Storefront: `http://localhost:3000`
 - API: `http://localhost:8080`
 - Health check: `http://localhost:8080/actuator/health`
 
-O Compose usa credenciais exclusivamente locais. Integrações externas permanecem desativadas até que suas variáveis sejam configuradas.
+Compose uses local-only credentials. External integrations remain disabled until their environment variables are set.
 
-### Opção 2 — execução manual
+### Option 2 — Manual Setup
 
-Pré-requisitos: Java 23, Maven 3.9+, Node.js 22+ e PostgreSQL 16+.
+Prerequisites: Java 23, Maven 3.9+, Node.js 22+, and PostgreSQL 16+.
 
 ```bash
 # terminal 1
@@ -102,39 +104,39 @@ npm ci
 npm run dev
 ```
 
-O Spring Boot não lê `.env` automaticamente. Exporte as variáveis do arquivo no seu shell ou configure-as na IDE antes de iniciar o backend.
+Spring Boot does not load `.env` files automatically; export the variables in your shell or configure them in your IDE before starting the backend.
 
-## Configuração
+## Configuration
 
-Nenhum valor real deve ser versionado. Use [backend/.env.example](backend/.env.example) e [frontend/.env.example](frontend/.env.example) apenas como inventário.
+Never commit real secrets. Use [backend/.env.example](backend/.env.example) and [frontend/.env.example](frontend/.env.example) as templates.
 
 ### Backend
 
-| Variável | Obrigatória | Finalidade |
+| Variable | Required | Purpose |
 | --- | :---: | --- |
-| `SPRING_DATASOURCE_URL` | sim | conexão JDBC com PostgreSQL |
-| `SPRING_DATASOURCE_USERNAME` | sim | usuário do banco |
-| `SPRING_DATASOURCE_PASSWORD` | sim | senha do banco |
-| `JWT_SECRET` | sim | assinatura dos tokens JWT |
-| `FRONTEND_URL` | sim | redirecionamentos e origem principal |
-| `CORS_ALLOWED_ORIGINS` | sim | origens adicionais separadas por vírgula |
-| `CLOUDINARY_*` | não | armazenamento de imagens |
-| `MERCADO_PAGO_*` | não | pagamento e validação de webhook |
-| `SPRING_MAIL_*` | não | e-mails transacionais |
-| `GOOGLE_CLIENT_*` | não | login social |
-| `ADMIN_INITIAL_*` | não | bootstrap controlado da conta administrativa |
+| `SPRING_DATASOURCE_URL` | yes | PostgreSQL JDBC URL |
+| `SPRING_DATASOURCE_USERNAME` | yes | database username |
+| `SPRING_DATASOURCE_PASSWORD` | yes | database password |
+| `JWT_SECRET` | yes | JWT signing secret |
+| `FRONTEND_URL` | yes | redirects and primary CORS origin |
+| `CORS_ALLOWED_ORIGINS` | yes | extra comma-separated allowed origins |
+| `CLOUDINARY_*` | no | image storage |
+| `MERCADO_PAGO_*` | no | payments & webhook validation |
+| `SPRING_MAIL_*` | no | transactional emails |
+| `GOOGLE_CLIENT_*` | no | social login |
+| `ADMIN_INITIAL_*` | no | controlled bootstrap for admin account |
 
 ### Frontend
 
-| Variável | Obrigatória | Finalidade |
+| Variable | Required | Purpose |
 | --- | :---: | --- |
-| `NEXT_PUBLIC_API_URL` | sim | URL pública da API |
-| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | não | nome público do Cloudinary |
-| `KEEP_ALIVE_API_KEY` | não | proteção da rota interna de keep-alive |
+| `NEXT_PUBLIC_API_URL` | yes | public API base URL |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | no | public Cloudinary cloud name |
+| `KEEP_ALIVE_API_KEY` | no | internal keep-alive route protection |
 
-> Tudo que começa com `NEXT_PUBLIC_` é visível no navegador e nunca pode conter segredo.
+> Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser and must never contain secrets.
 
-## Testes e qualidade
+## Tests & Quality
 
 ```bash
 cd backend
@@ -145,44 +147,29 @@ npm test -- --runInBand
 npm run build
 ```
 
-O workflow [CI](.github/workflows/ci.yml) repete essas validações em pushes e Pull Requests para `main`.
+The [CI workflow](.github/workflows/ci.yml) runs these checks on every push and Pull Request targeting `main`.
 
-## Deploy no Render
+## Deployment on Render
 
-O [render.yaml](render.yaml) descreve dois serviços do mesmo repositório:
+[render.yaml](render.yaml) defines two services from this monorepo:
 
-- `backend/`: Web Service Docker com health check em `/actuator/health`;
-- `frontend/`: Web Service Node com `npm ci`, `next build` e `next start`.
+- `backend/`: Docker web service with health check at `/actuator/health`;
+- `frontend/`: Node web service running `npm ci`, `next build`, and `next start`.
 
-Variáveis sensíveis usam `sync: false` ou geração automática. Preencha valores reais somente no painel **Environment** do Render. Após o deploy:
-
-1. confirme as URLs do frontend e backend;
-2. atualize `FRONTEND_URL`, `FRONTEND_RESET_PASSWORD_URL` e `CORS_ALLOWED_ORIGINS`;
-3. configure o callback OAuth2 no Google;
-4. configure a URL de webhook no Mercado Pago;
-5. valide `/actuator/health`, login, catálogo, carrinho e checkout.
+Sensitive variables use `sync: false` or auto-generation. Configure real values only inside Render's **Environment** panel, then verify URLs, `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS`, OAuth2 callback, Mercado Pago webhook, and `/actuator/health`.
 
 ## Roadmap
 
-- [ ] concluir login social de ponta a ponta;
-- [ ] ampliar testes dos fluxos críticos de compra e administração;
-- [ ] finalizar rastreamento, suporte e preferências de entrega;
-- [ ] revisar textos institucionais e o formulário de contato;
-- [ ] fortalecer idempotência e testes do webhook do Mercado Pago;
-- [ ] executar revisão de segurança e acessibilidade antes do lançamento.
+- [ ] Finish end-to-end social login flow;
+- [ ] Expand automated tests for critical checkout and admin flows;
+- [ ] Complete order tracking, support, and delivery preferences;
+- [ ] Strengthen idempotency and tests for Mercado Pago webhooks;
+- [ ] Run security and accessibility audits before launch.
 
-## Segurança
+## Security
 
-Consulte [SECURITY.md](SECURITY.md). Não abra issues públicas com tokens, credenciais, dados de clientes ou detalhes exploráveis. Arquivos `.env` são ignorados em todos os níveis do monorepo.
+See [SECURITY.md](SECURITY.md). Do not open public issues containing tokens, credentials, customer data, or exploitable details. `.env` files are gitignored across the monorepo.
 
-## Contribuição e Gitflow
+## Author
 
-O fluxo recomendado usa branches `feature/*`, `fix/*`, Pull Requests revisados e Conventional Commits. Consulte [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Licença
-
-Nenhuma licença open source foi concedida. O código está publicamente visível para avaliação e colaboração autorizada; todos os demais direitos permanecem reservados ao autor.
-
-## Autor
-
-Desenvolvido por [Thomas Ramos](https://github.com/Thomasramos02).
+Built by [Thomás Ramos](https://github.com/Thomasramos02).
